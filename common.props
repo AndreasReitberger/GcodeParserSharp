@@ -1,25 +1,25 @@
 
 <Project>
     <PropertyGroup>
-        <Version>1.1.6-preview</Version>
-        <!--<PackageIcon>logo_128.png</PackageIcon>-->
-        <NeutralLanguage>en</NeutralLanguage>
-		<PackageProjectUrl>https://github.com/AndreasReitberger/GcodeParserSharp</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/AndreasReitberger/GcodeParserSharp</RepositoryUrl>
-		<RepositoryType>git</RepositoryType>
-        <PackageReleaseNotes>Check GitHub releases for changelog.</PackageReleaseNotes>
-        <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-        <Authors>Andreas Reitberger</Authors>
-        <Company>Andreas Reitberger</Company>
-        <Copyright>Andreas Reitberger</Copyright>
-		<LangVersion>Preview</LangVersion>
-        <PublishReadyToRun>false</PublishReadyToRun>
-		<Nullable>Enable</Nullable>
+      <Version>1.1.6-preview</Version>
+      <!--<PackageIcon>logo_128.png</PackageIcon>-->
+      <NeutralLanguage>en</NeutralLanguage>
+		  <PackageProjectUrl>https://github.com/AndreasReitberger/GcodeParserSharp</PackageProjectUrl>
+		  <RepositoryUrl>https://github.com/AndreasReitberger/GcodeParserSharp</RepositoryUrl>
+		  <RepositoryType>git</RepositoryType>
+      <PackageReleaseNotes>Check GitHub releases for changelog.</PackageReleaseNotes>
+      <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+      <Authors>Andreas Reitberger</Authors>
+      <Company>Andreas Reitberger</Company>
+      <Copyright>Andreas Reitberger</Copyright>
+		  <LangVersion>Preview</LangVersion>
+      <PublishReadyToRun>false</PublishReadyToRun>
+		  <Nullable>Enable</Nullable>
 
-        <!--Source-Linking-->
-        <PublishRepositoryUrl>true</PublishRepositoryUrl>
-        <EmbedUntrackedSources>true</EmbedUntrackedSources>
-        <IncludeSymbols>true</IncludeSymbols>
+      <!--Source-Linking-->
+      <PublishRepositoryUrl>true</PublishRepositoryUrl>
+      <EmbedUntrackedSources>true</EmbedUntrackedSources>
+      <IncludeSymbols>true</IncludeSymbols>
     </PropertyGroup>
 
 <!--
@@ -31,6 +31,6 @@
    </ItemGroup>
 -->
   <ItemGroup>
-    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0" PrivateAssets="All"/>
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101" PrivateAssets="All"/>
   </ItemGroup>
 </Project>

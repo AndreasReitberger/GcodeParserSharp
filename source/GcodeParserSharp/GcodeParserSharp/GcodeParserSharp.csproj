@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <Import Project="..\..\..\common.props" />
   <PropertyGroup>
-    <TargetFrameworks>netstandard2.1;net472;net6</TargetFrameworks>
+    <TargetFramework>net9.0</TargetFramework>
     <AssemblyName>GcodeParserSharp</AssemblyName>
     <RootNamespace>AndreasReitberger.Parser.Gcode</RootNamespace>
     <Description>A simple C# Gcode parser to read gcodes and get out the filament volume and estimated print time.</Description>
@@ -9,36 +9,34 @@
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 	<PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
-  <PropertyGroup>
-    <DefineConstants>$(DefineConstants);USE_HELIX</DefineConstants>
-  </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\..\..\src\GcodeParserSharp\Enums\SlicerName.cs" Link="Enums\SlicerName.cs" />
     <Compile Include="..\..\..\src\GcodeParserSharp\Enums\SlicerParameter.cs" Link="Enums\SlicerParameter.cs" />
     <Compile Include="..\..\..\src\GcodeParserSharp\GcodeParser.cs" Link="GcodeParser.cs" />
     <Compile Include="..\..\..\src\GcodeParserSharp\GcodeParser.Events.cs" Link="GcodeParser.Events.cs" />
-    <Compile Include="..\..\..\src\GcodeParserSharp\GcodeParser.Extension.cs" Link="GcodeParser.Extension.cs" />
     <Compile Include="..\..\..\src\GcodeParserSharp\GcodeParser.Regex.cs" Link="GcodeParser.Regex.cs" />
+    <Compile Include="..\..\..\src\GcodeParserSharp\GcodeParser.Static.cs" Link="GcodeParser.Static.cs" />
     <Compile Include="..\..\..\src\GcodeParserSharp\GcodeParserGlobalStaticConfig.cs" Link="GcodeParserGlobalStaticConfig.cs" />
     <Compile Include="..\..\..\src\GcodeParserSharp\Models\Gcode.cs" Link="Models\Gcode.cs" />
     <Compile Include="..\..\..\src\GcodeParserSharp\Models\GcodeCommandLine.cs" Link="Models\GcodeCommandLine.cs" />
     <Compile Include="..\..\..\src\GcodeParserSharp\Models\GcodeLineProcessResult.cs" Link="Models\GcodeLineProcessResult.cs" />
+    <Compile Include="..\..\..\src\GcodeParserSharp\Interfaces\IGcodeModelBuilder.cs" Link="Interfaces\IGcodeModelBuilder.cs" />
+    <Compile Include="..\..\..\src\GcodeParserSharp\Models\GcodeModelBuilder.cs" Link="Models\GcodeModelBuilder.cs" />
+    <Compile Include="..\..\..\src\GcodeParserSharp\Models\Slicer\**\*.cs" Link="Models\Slicer\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Interfaces\IGcodeModelBuilder.cs" />
+    <Compile Remove="Models\Slicer\**\*.cs" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="HelixToolkit" Version="2.24.0" />
-    <PackageReference Include="HelixToolkit.SharpDX.Core.Assimp.Wrapper" Version="1.1.1" Condition="$(TargetFramework.StartsWith('net6')) or $(TargetFramework.StartsWith('net7'))" />
-    <PackageReference Include="HelixToolkit.Wpf" Version="2.24.0" Condition="$(TargetFramework.StartsWith('net4'))" />
-    <PackageReference Include="HelixToolkit.Wpf.SharpDX" Version="2.24.0" Condition="$(TargetFramework.StartsWith('net4'))" />
-    <PackageReference Include="HelixToolkit.Core.Wpf" Version="2.24.0" Condition="$(TargetFramework.StartsWith('net6')) or $(TargetFramework.StartsWith('net7'))" />
-    <PackageReference Include="HelixToolkit.SharpDX.Core.Wpf" Version="2.24.0" Condition="$(TargetFramework.StartsWith('net6')) or $(TargetFramework.StartsWith('net7'))" />
-    <PackageReference Include="OctoPrintSharpApi" Version="1.2.2" />
-    <PackageReference Include="RCoreSharp" Version="1.0.9" />
+    <PackageReference Include="HelixToolkit.Nex.Geometries.Builders" Version="1.4.0" />
+    <PackageReference Include="OctoPrintSharpApi" Version="1.2.3-preview3" />
     <None Include="..\..\..\README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
-	<!-- Now added as nuget
+
   <ItemGroup>
-    <ProjectReference Include="..\HelixToolkit.SharpDX.Core.Assimp.Wrapper\HelixToolkit.SharpDX.Core.Assimp.Wrapper.csproj" Condition="$(TargetFramework.StartsWith('net6')) or $(TargetFramework.StartsWith('net7'))" />
+    <PackageReference Update="Microsoft.SourceLink.GitHub" Version="10.0.403" />
   </ItemGroup>
-    -->
+
 </Project>

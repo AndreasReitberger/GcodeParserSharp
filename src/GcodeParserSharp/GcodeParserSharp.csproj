@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <Import Project="..\..\common.props" />
   <PropertyGroup>
-    <TargetFramework>net8</TargetFramework>
+    <TargetFramework>net9.0</TargetFramework>
     <Id>GcodeParserSharp.Maui</Id>
     <AssemblyName>GcodeParserSharp.Maui</AssemblyName>
     <RootNamespace>AndreasReitberger.Parser.Gcode</RootNamespace>
@@ -9,15 +9,16 @@
     <PackageTags>Gcode, Parser, Sharp, Printtime, Filament, Volume</PackageTags>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-	<LangVersion>Preview</LangVersion>
+	  <LangVersion>Preview</LangVersion>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="OctoPrintSharpApi" Version="1.2.3-preview2" />
+    <PackageReference Include="HelixToolkit.Nex.Geometries.Builders" Version="1.4.0" />
+    <PackageReference Include="OctoPrintSharpApi" Version="1.2.3-preview3" />
     <None Include="..\..\README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Update="Microsoft.SourceLink.GitHub" Version="10.0.103" />
+    <Folder Include="Extensions\" />
   </ItemGroup>
 </Project>

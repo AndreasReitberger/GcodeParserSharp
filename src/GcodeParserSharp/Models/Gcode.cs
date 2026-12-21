@@ -1,22 +1,15 @@
 ﻿using AndreasReitberger.Parser.Gcode.Enums;
-using AndreasReitberger.Core.Utilities;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using AndreasReitberger.API.OctoPrint.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
-
-#if NETFRAMEWORK
-using HelixToolkit.Wpf;
-using HelixToolkit.Wpf.SharpDX;
-#elif NET6_0_OR_GREATER && USE_HELIX
-using HelixToolkit.Wpf;
-using HelixToolkit.SharpDX.Core;
-#endif
+using HelixToolkit.Nex.Geometries;
+using HelixToolkit.Nex.Graphics;
 
 namespace AndreasReitberger.Parser.Gcode
 {
-    public partial class Gcode : BaseModel
+    public partial class Gcode : ObservableObject
     {
         #region Properties
 
@@ -130,17 +123,11 @@ namespace AndreasReitberger.Parser.Gcode
         public partial List<string> Comments { get; set; } = [];
         #endregion
 
-#if NETFRAMEWORK || (NET6_0_OR_GREATER && USE_HELIX)
         #region Model
-
         [ObservableProperty]
-        List<LinesVisual3D> modelLayers = new();
-
-        [ObservableProperty]
-        List<LineBuilder> model3d = new();
+        public partial List<Geometry> Model3d { get; set; } = [];
 
         #endregion
-#endif
         #endregion
 
         #region Constructor
@@ -163,16 +150,12 @@ namespace AndreasReitberger.Parser.Gcode
 
         #region Public
 
-#if NETFRAMEWORK || (NET6_0_OR_GREATER && USE_HELIX)
-        public LineBuilder GetGcodeLayerLineBuilder(int LayerNumber)
+        public Geometry GetGcodeLayerGeometry(int layerNumber)
         {
-            LineBuilder lineBuilder = new();
-            if (LayerNumber < Model3d.Count)
-                lineBuilder = Model3d[LayerNumber];              
-
-            return lineBuilder;
+            return (uint)layerNumber < (uint)Model3d.Count
+                ? Model3d[layerNumber]
+                : new Geometry(Topology.Line);
         }
-#endif
 
         #endregion
 
