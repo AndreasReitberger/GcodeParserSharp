@@ -81,7 +81,7 @@ namespace AndreasReitberger.Parser.Gcode
         /// => '7 horus 39 minutes'
         /// </summary>
         /// <returns><c>Regex</c></returns>
-        [GeneratedRegex(@"((\d*d\s\d*h\s*\d*m\s\d*s)|(\d*h\s*\d*m\s\d*s)|(\d*m\s\d*s)|(\d{1,}s))|((\d*\s(hour|hours)\s\d*\s(minutes|minute)\s\d*\s(seconds|second))|(\d*\s(hour|hours)\s\d*\s(minutes|minute))|(\d*\s(hour|hours))|((minutes|minute)\s\d*\s(seconds|second)))")]
+        [GeneratedRegex(@"((?:\d*d\s\d*h\s*\d*m\s\d*s)|(?:\d*h\s*\d*m\s\d*s)|(?:\d*m\s\d*s)|(?:\d{1,}s)|(?:\d*\s(?:hour|hours)\s\d*\s(?:minutes|minute)\s\d*\s(?:seconds|second))|(?:\d*\s(?:hour|hours)\s\d*\s(?:minutes|minute))|(?:\d*\s(?:hour|hours))|(?:(?:minutes|minute)\s\d*\s(?:seconds|second)))")]
         public static partial Regex DateTimeStringRegex();
 
         /// <summary>
@@ -620,9 +620,10 @@ namespace AndreasReitberger.Parser.Gcode
         {
             //GCodeCommandLine cmd = previousCommand ?? new GCodeCommandLine();
 
-            string gcode = cmd.Gcode = Regex.Split(nextLine, @"\;")[0].TrimEnd();
-            //string[] args = gcode.ToLower().TrimEnd().Split(' ');
-            string[] args = gcode.ToLower().TrimEnd().Split(' ');
+            string gcode = cmd.Gcode = Regex.Split(nextLine, @"\;")[0].Trim();
+            string[] args = gcode.ToLowerInvariant().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+            if (args.Length == 0)
+                return;
 
             // Reset values for next calculation
             double X = double.NegativeInfinity;
@@ -789,7 +790,7 @@ namespace AndreasReitberger.Parser.Gcode
                 dcExtruder = true;
                 //throw new NotImplementedException();
             }
-            else if (args[0] == "M103")
+            else if (args[0] == "m103")
             {
                 dcExtruder = false;
                 //throw new NotImplementedException();

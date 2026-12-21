@@ -20,15 +20,11 @@ namespace AndreasReitberger.Parser.Gcode
                 string? s = pattern != null
                     ? pattern.Match(line).Groups[1].Value
                     : line.Split(["="], StringSplitOptions.RemoveEmptyEntries).LastOrDefault()?.Trim();
-                // Check if it's a valid double format
-                if (double.TryParse(s, out double diameter))
-                {
-                    diameter = Convert.ToDouble(s, culture);
-                    elements.Add(diameter);
-                }
+                if (double.TryParse(s, NumberStyles.Float | NumberStyles.AllowThousands, culture, out double value))
+                    elements.Add(value);
             }
             if (elements.Count == 0) return default;
-            return elements.Count > 1 ? string.Join(joinChar, elements) : elements.FirstOrDefault().ToString();
+            return string.Join(joinChar, elements.Select(value => value.ToString(culture)));
         }
 
         public static string? ConcatNumericDataString(string data, string separator, CultureInfo culture, Regex? pattern = null, string joinChar = "|")
@@ -40,15 +36,11 @@ namespace AndreasReitberger.Parser.Gcode
                 string? s = pattern != null
                     ? pattern.Match(line).Groups[1].Value
                     : line.Split(["="], StringSplitOptions.RemoveEmptyEntries).LastOrDefault()?.Trim();
-                // Check if it's a valid double format
-                if (double.TryParse(s, out double numericValue))
-                {
-                    numericValue = Convert.ToDouble(s, culture);
-                    elements.Add(numericValue);
-                }
+                if (double.TryParse(s, NumberStyles.Float | NumberStyles.AllowThousands, culture, out double value))
+                    elements.Add(value);
             }
             if (elements.Count == 0) return default;
-            return elements.Count > 1 ? string.Join(joinChar, elements) : elements.FirstOrDefault().ToString();
+            return string.Join(joinChar, elements.Select(value => value.ToString(culture)));
         }
 
         public static string? ConcatDataString(string data, string separator, CultureInfo culture, Regex? pattern = null, string joinChar = "|")
@@ -150,9 +142,7 @@ namespace AndreasReitberger.Parser.Gcode
             return sb.ToString();
         }
 
-        public static byte[] StringToByteArray(string hex) => [.. Enumerable.Range(0, hex.Length)
-                             .Where(x => x % 2 == 0)
-                             .Select(x => Convert.ToByte(hex.Substring(x, 2), 16))];
+        public static byte[] StringToByteArray(string hex) => Convert.FromHexString(hex);
         
 
         public static byte[] Base64StringToByteArray(string hex) => Convert.FromBase64String(hex);

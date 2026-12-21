@@ -1,16 +1,13 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <Import Project="..\..\..\common.props" />
   <PropertyGroup>
-    <TargetFrameworks>netstandard2.1;net48;net6</TargetFrameworks>
+    <TargetFramework>net9.0</TargetFramework>
     <AssemblyName>GcodeParserSharp</AssemblyName>
     <RootNamespace>AndreasReitberger.Parser.Gcode</RootNamespace>
     <Description>A simple C# Gcode parser to read gcodes and get out the filament volume and estimated print time.</Description>
     <PackageTags>Gcode, Parser, Sharp, Printtime, Filament, Volume</PackageTags>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 	<PackageReadmeFile>README.md</PackageReadmeFile>
-  </PropertyGroup>
-  <PropertyGroup>
-    <DefineConstants>$(DefineConstants);USE_HELIX</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\..\..\src\GcodeParserSharp\Enums\SlicerName.cs" Link="Enums\SlicerName.cs" />
@@ -23,37 +20,23 @@
     <Compile Include="..\..\..\src\GcodeParserSharp\Models\Gcode.cs" Link="Models\Gcode.cs" />
     <Compile Include="..\..\..\src\GcodeParserSharp\Models\GcodeCommandLine.cs" Link="Models\GcodeCommandLine.cs" />
     <Compile Include="..\..\..\src\GcodeParserSharp\Models\GcodeLineProcessResult.cs" Link="Models\GcodeLineProcessResult.cs" />
+    <Compile Include="..\..\..\src\GcodeParserSharp\Interfaces\IGcodeModelBuilder.cs" Link="Interfaces\IGcodeModelBuilder.cs" />
+    <Compile Include="..\..\..\src\GcodeParserSharp\Models\GcodeModelBuilder.cs" Link="Models\GcodeModelBuilder.cs" />
+    <Compile Include="..\..\..\src\GcodeParserSharp\Models\Slicer\**\*.cs" Link="Models\Slicer\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Interfaces\IGcodeModelBuilder.cs" />
+    <Compile Remove="Models\Slicer\**\*.cs" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="HelixToolkit" Version="3.1.2" />
-    <PackageReference Include="HelixToolkit.SharpDX.Core.Assimp.Wrapper" Version="1.1.1" Condition="$(TargetFramework.StartsWith('net6')) or $(TargetFramework.StartsWith('net7'))" />
-    <PackageReference Include="HelixToolkit.Wpf" Version="3.1.2" Condition="$(TargetFramework.StartsWith('net4'))" />
-    <PackageReference Include="HelixToolkit.Wpf.SharpDX" Version="3.1.2" Condition="$(TargetFramework.StartsWith('net4'))" />
-    <PackageReference Include="HelixToolkit.Core.Wpf" Version="2.27.3" Condition="$(TargetFramework.StartsWith('net6')) or $(TargetFramework.StartsWith('net7'))" />
-    <PackageReference Include="HelixToolkit.SharpDX.Core.Wpf" Version="2.27.3" Condition="$(TargetFramework.StartsWith('net6')) or $(TargetFramework.StartsWith('net7'))" />
-    <PackageReference Include="OctoPrintSharpApi" Version="1.2.2" />
+    <PackageReference Include="HelixToolkit.Nex.Geometries.Builders" Version="1.4.0" />
+    <PackageReference Include="OctoPrintSharpApi" Version="1.2.3-preview3" />
     <None Include="..\..\..\README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Update="Microsoft.SourceLink.GitHub" Version="10.0.103" />
+    <PackageReference Update="Microsoft.SourceLink.GitHub" Version="10.0.403" />
   </ItemGroup>
 
-  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.1'">
-    <PackageReference Include="SharedNetCoreLibrary">
-      <Version>1.2.5</Version>
-    </PackageReference>
-  </ItemGroup>
-
-  <ItemGroup Condition="'$(TargetFramework)' == 'net6'">
-    <PackageReference Include="SharedNetCoreLibrary">
-      <Version>1.2.5</Version>
-    </PackageReference>
-  </ItemGroup>
-	<!-- Now added as nuget
-  <ItemGroup>
-    <ProjectReference Include="..\HelixToolkit.SharpDX.Core.Assimp.Wrapper\HelixToolkit.SharpDX.Core.Assimp.Wrapper.csproj" Condition="$(TargetFramework.StartsWith('net6')) or $(TargetFramework.StartsWith('net7'))" />
-  </ItemGroup>
-    -->
 </Project>
