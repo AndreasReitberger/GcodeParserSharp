@@ -1,49 +1,49 @@
-﻿using Newtonsoft.Json;
+﻿using System.Text.Json.Serialization;
 
 namespace AndreasReitberger.Parser.Gcode.Slicer
 {
     public partial class VoxelizerInfo
     {
-        [JsonProperty("toolhead", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
+        [JsonPropertyName("toolhead")]
         public string Toolhead { get; set; } = string.Empty;
 
-        [JsonProperty("workflow", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
+        [JsonPropertyName("workflow")]
         public string Workflow { get; set; } = string.Empty;
 
-        [JsonProperty("voxelizer_version", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
+        [JsonPropertyName("voxelizer_version")]
         public string VoxelizerVersion { get; set; } = string.Empty;
 
-        [JsonProperty("voxel_size", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
+        [JsonPropertyName("voxel_size")]
         public double? VoxelSize { get; set; }
 
-        [JsonProperty("printing_time", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
+        [JsonPropertyName("printing_time")]
         public string PrintingTime { get; set; } = string.Empty;
 
-        [JsonProperty("printer", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
+        [JsonPropertyName("printer")]
         public string Printer { get; set; } = string.Empty;
 
-        [JsonProperty("filament_usage", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
+        [JsonPropertyName("filament_usage")]
         public double[] FilamentUsage { get; set; } = [];
 
-        [JsonProperty("preset_name_material", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
+        [JsonPropertyName("preset_name_material")]
         public string PresetNameMaterial { get; set; } = string.Empty;
 
-        [JsonProperty("preset_name_durability", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
+        [JsonPropertyName("preset_name_durability")]
         public string PresetNameDurability { get; set; } = string.Empty;
 
-        [JsonProperty("preset_name_support", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
+        [JsonPropertyName("preset_name_support")]
         public string PresetNameSupport { get; set; } = string.Empty;
 
-        [JsonProperty("min_path_width", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
+        [JsonPropertyName("min_path_width")]
         public double? MinPathWidth { get; set; }
 
-        [JsonProperty("max_path_width", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
+        [JsonPropertyName("max_path_width")]
         public double? MaxPathWidth { get; set; }
 
-        [JsonProperty("min_layer_height", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
+        [JsonPropertyName("min_layer_height")]
         public double? MinLayerHeight { get; set; }
 
-        [JsonProperty("max_layer_height", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
+        [JsonPropertyName("max_layer_height")]
         public double? MaxLayerHeight { get; set; }
     }
 }
