@@ -1,5 +1,6 @@
 using AndreasReitberger.Parser.Gcode;
 using AndreasReitberger.Parser.Gcode.Enums;
+using System.Diagnostics;
 
 namespace GcodeSharpParser.Test;
 
@@ -78,6 +79,7 @@ public class GcodeParserFixtureTests
     {
         public void Report(T value)
         {
+            Debug.WriteLine($"Progress reported: {value}");
         }
     }
 }
