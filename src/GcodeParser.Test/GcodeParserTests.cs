@@ -1,5 +1,4 @@
 using AndreasReitberger.Parser.Gcode;
-using AndreasReitberger.API.OctoPrint.Models;
 
 namespace GcodeSharpParser.Test;
 
@@ -68,15 +67,6 @@ public class GcodeParserTests
         {
             File.Delete(path);
         }
-    }
-
-    [Fact]
-    public void FromOctoPrintFile_ReturnsInvalidModelWhenAnalysisIsMissing()
-    {
-        var result = GcodeParser.FromOctoPrintFile(new OctoPrintFile());
-
-        Assert.False(result.IsValid);
-        Assert.True(result.IsOctoPrintGcodeAnalysis);
     }
 
     private sealed class RecordingProgress<T> : IProgress<T>

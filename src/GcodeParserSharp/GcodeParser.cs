@@ -1,14 +1,14 @@
-﻿using AndreasReitberger.API.OctoPrint.Models;
-using AndreasReitberger.Parser.Gcode.Enums;
+﻿using AndreasReitberger.Parser.Gcode.Enums;
 using AndreasReitberger.Parser.Gcode.Slicer;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Newtonsoft.Json;
+using HelixToolkit.Nex;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
@@ -1495,7 +1495,7 @@ namespace AndreasReitberger.Parser.Gcode
                             }
                             string json = sb.ToString();
                             string infoBlock = string.Format("{{ \"info\": [{{{0}}}]}}", Regex.Match(json, "(?<=\"info\": [[])(.*)(?=],)").Groups[0].Value);
-                            gInfo = JsonConvert.DeserializeObject<VoxelizerSingleGcodeInfo>(infoBlock);
+                            gInfo = JsonSerializer.Deserialize<VoxelizerSingleGcodeInfo>(infoBlock);
                         }
                         catch (Exception)
                         {
