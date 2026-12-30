@@ -19,7 +19,7 @@ namespace AndreasReitberger.Parser.Gcode
     {
         #region Instance
         static GcodeParser? _instance = null;
-        static readonly object Lock = new();
+        static readonly Lock Lock = new();
         public static GcodeParser Instance
         {
             get
