@@ -8,7 +8,7 @@
     <Description>A simple C# Gcode parser to read gcodes and get out the filament volume and estimated print time.</Description>
     <PackageTags>Gcode, Parser, Sharp, Printtime, Filament, Volume</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-	  <LangVersion>Preview</LangVersion>
+	<LangVersion>Preview</LangVersion>
   </PropertyGroup>
 
   <ItemGroup>
