@@ -7,22 +7,23 @@ namespace GcodeSharpParser.Test;
 public class GcodeParserFixtureTests
 {
     [Theory]
-    [InlineData(@"Gcodes\OrcaSlicer_Beta.gcode", SlicerName.OrcaSlicer)]
-    [InlineData(@"Gcodes\BambuStudio.gcode", SlicerName.BambuStudio)]
-    [InlineData(@"Gcodes\PrusaSlicer2.gcode", SlicerName.PrusaSlicer)]
-    [InlineData(@"Gcodes\OrcaSlicer.gcode", SlicerName.OrcaSlicer)]
-    [InlineData(@"Gcodes\Cura.gcode", SlicerName.Cura)]
-    [InlineData(@"Gcodes\PrusaSlicer.gcode", SlicerName.PrusaSlicer)]
-    [InlineData(@"Gcodes\FlashForge.gcode", SlicerName.FlashForge)]
-    [InlineData(@"Gcodes\IdeaMaker.gcode", SlicerName.IdeaMaker)]
-    [InlineData(@"Gcodes\Simplify3D.gcode", SlicerName.Simplify3D)]
-    public async Task FromFileAsync_ParsesSlicerFixture(string relativePath, SlicerName expectedSlicer)
+    [InlineData("OrcaSlicer_Beta.gcode", SlicerName.OrcaSlicer)]
+    [InlineData("BambuStudio.gcode", SlicerName.BambuStudio)]
+    [InlineData("PrusaSlicer2.gcode", SlicerName.PrusaSlicer)]
+    [InlineData("OrcaSlicer.gcode", SlicerName.OrcaSlicer)]
+    [InlineData("Cura.gcode", SlicerName.Cura)]
+    [InlineData("PrusaSlicer.gcode", SlicerName.PrusaSlicer)]
+    [InlineData("FlashForge.gcode", SlicerName.FlashForge)]
+    [InlineData("IdeaMaker.gcode", SlicerName.IdeaMaker)]
+    [InlineData("Simplify3D.gcode", SlicerName.Simplify3D)]
+    public async Task FromFileAsync_ParsesSlicerFixture(string fileName, SlicerName expectedSlicer)
     {
         var parser = new GcodeParser();
         var errors = new List<EventArgs>();
         parser.Error += (_, error) => errors.Add(error);
 
-        var filePath = Path.Combine(AppContext.BaseDirectory, relativePath);
+        var filePath = Path.Combine(AppContext.BaseDirectory, "Gcodes", fileName);
+        Assert.True(File.Exists(filePath), filePath);
         var gcode = await parser.FromFileAsync(
             filePath,
             new RecordingProgress<int>(),

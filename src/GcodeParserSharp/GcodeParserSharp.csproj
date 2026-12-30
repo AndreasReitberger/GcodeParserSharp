@@ -2,12 +2,11 @@
   <Import Project="..\..\common.props" />
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Id>GcodeParserSharp.Maui</Id>
-    <AssemblyName>GcodeParserSharp.Maui</AssemblyName>
+    <PackageId>GcodeParserSharp</PackageId>
+    <AssemblyName>GcodeParserSharp</AssemblyName>
     <RootNamespace>AndreasReitberger.Parser.Gcode</RootNamespace>
     <Description>A simple C# Gcode parser to read gcodes and get out the filament volume and estimated print time.</Description>
     <PackageTags>Gcode, Parser, Sharp, Printtime, Filament, Volume</PackageTags>
-    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <PackageReadmeFile>README.md</PackageReadmeFile>
 	  <LangVersion>Preview</LangVersion>
   </PropertyGroup>
