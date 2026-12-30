@@ -1,11 +1,10 @@
 ﻿using AndreasReitberger.Parser.Gcode.Enums;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using AndreasReitberger.API.OctoPrint.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 using HelixToolkit.Nex.Geometries;
 using HelixToolkit.Nex.Graphics;
+using System;
+using System.Collections.Generic;
+using System.IO;
 
 namespace AndreasReitberger.Parser.Gcode
 {
@@ -19,9 +18,6 @@ namespace AndreasReitberger.Parser.Gcode
 
         [ObservableProperty]
         public partial bool IsValid { get; set; } = false;
-
-        [ObservableProperty]
-        public partial bool IsOctoPrintGcodeAnalysis { get; set; } = false;
 
         [ObservableProperty]
         public partial bool IsWorking { get; set; } = false;
@@ -131,19 +127,14 @@ namespace AndreasReitberger.Parser.Gcode
         #endregion
 
         #region Constructor
+
         public Gcode(string file)
         {
             Id = Guid.NewGuid();
             FilePath = file;
             FileName = Path.GetFileName(file);
         }
-        public Gcode(OctoPrintFile file)
-        {
-            Id = Guid.NewGuid();
-            FilePath = file.FilePath;
-            FileName = file.Display;
-            IsOctoPrintGcodeAnalysis = true;
-        }
+
         #endregion
 
         #region Methods

@@ -1,5 +1,4 @@
-﻿using AndreasReitberger.API.OctoPrint.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -90,7 +89,7 @@ namespace AndreasReitberger.Parser.Gcode
             }
             return thumbnails;
         }
-
+        /*
         public static Gcode FromOctoPrintFile(OctoPrintFile file)
         {
             var temp = new Gcode(file);
@@ -123,6 +122,7 @@ namespace AndreasReitberger.Parser.Gcode
             temp.IsValid = true;
             return temp;
         }
+        */
 
         public static string CommandsToText(Gcode gcode)
         {

@@ -14,7 +14,7 @@
 
   <ItemGroup>
     <PackageReference Include="HelixToolkit.Nex.Geometries.Builders" Version="1.4.0" />
-    <PackageReference Include="OctoPrintSharpApi" Version="1.2.3-preview3" />
+    <PackageReference Include="SharedNetCoreLibrary" Version="1.3.1" />
     <None Include="..\..\README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 

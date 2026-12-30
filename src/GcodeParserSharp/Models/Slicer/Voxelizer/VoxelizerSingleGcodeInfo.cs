@@ -1,10 +1,10 @@
-﻿using Newtonsoft.Json;
+﻿using System.Text.Json.Serialization;
 
 namespace AndreasReitberger.Parser.Gcode.Slicer
 {
     public partial class VoxelizerSingleGcodeInfo
     {
-        [JsonProperty("info", Required = Required.Always)]
+        [JsonPropertyName("info")]
         public VoxelizerInfo[] Info { get; set; } = [];
     }
 }
